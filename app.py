@@ -41,13 +41,14 @@ async def upload_file(file: UploadFile = File(...)):
         150
     )
 
-    lines = cv2.HoughLinesP(
-        edges,
-        1,
-        np.pi / 180,
-        threshold=30,
-        minLineLength=20,
-        maxLineGap=10
+  lines = cv2.HoughLinesP(
+    edges,
+    1,
+    np.pi / 180,
+    threshold=80,
+    minLineLength=100,
+    maxLineGap=20
+)
     )
 
     line_count = 0

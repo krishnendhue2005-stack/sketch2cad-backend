@@ -1,10 +1,11 @@
 from fastapi import FastAPI, UploadFile, File
 import os
+import cv2
+import numpy as np
 
 app = FastAPI(title="Sketch-to-CAD Converter API")
 
 UPLOAD_FOLDER = "uploads"
-
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 
@@ -25,7 +26,18 @@ async def upload_file(file: UploadFile = File(...)):
         contents = await file.read()
         f.write(contents)
 
+    image = cv2.imread(file_path)
+
+    if image is None:
+        return {
+            "error": "Could not read image"
+        }
+
+    height, width = image.shape[:2]
+
     return {
         "filename": file.filename,
-        "saved_to": file_path
+        "width": width,
+        "height": height,
+        "message": "Image loaded successfully"
     }
